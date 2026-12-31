@@ -6,12 +6,17 @@ $dbUser = 'root';
 $dbPassword = '';
 
 try {
-$pdo = new PDO( "mysql:host=$dbHost;port=$dbPort;dbname=$dbName;charset=utf8mb4",
-$dbUser,
-$dbPassword, [
-PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, PDO::ATTR_EMULATE_PREPARES => false,
-]
-);
+    $pdo = new PDO(
+        "mysql:host=$dbHost;port=$dbPort;dbname=$dbName;charset=utf8mb4",
+        $dbUser,
+        $dbPassword,
+        [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+        ]
+    );
 } catch (PDOException $error) {
-error_log($error->getMessage());	// butiran untuk pembangun | details for developers exit('Pangkalan data tidak dapat dihubungi.');
+    error_log($error->getMessage()); // butiran untuk pembangun | details for developers
+    exit('Pangkalan data tidak dapat dihubungi.');
 }
